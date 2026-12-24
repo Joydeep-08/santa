@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A Christmas surprise</title>
+<meta property="og:type" content="website">
+<meta property="og:title" content="A Christmas surprise for you 🎁">
+<meta property="og:description" content="Someone's at the door. Open it.">
+<meta property="og:image" content="https://christmas-bq8.pages.dev/hmm.jpeg">
+<meta name="twitter:card" content="summary_large_image">
+<link href="https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@700&family=Nunito:wght@400;700;800&family=Caveat:wght@600&display=swap" rel="stylesheet">
+<style>
+:root{--night:#0f1d3a;--pine:#1f6a4d;--berry:#c8334a;--gold:#f4c55a;--snow:#f7f3ea}
+*{box-sizing:border-box;margin:0}
+body{font-family:Nunito,system-ui,sans-serif;color:var(--snow);min-height:100vh;overflow-x:hidden;background:radial-gradient(120% 80% at 50% 0,#27457a,var(--night) 65%) fixed}
+.hidden{display:none!important}
+button,.btn{font:800 18px Nunito,sans-serif;cursor:pointer;border:0;border-radius:99px;padding:12px 30px;background:var(--berry);color:#fff;box-shadow:0 5px 0 #86202f;text-decoration:none;display:inline-block;transition:transform .15s}
+button:active,.btn:active{transform:translateY(4px);box-shadow:0 1px 0 #86202f}
+button:disabled{opacity:.6}
+.alt{background:var(--snow);color:var(--night);box-shadow:0 5px 0 #a9a393}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+h1,h2{font-family:'Mountains of Christmas',serif;font-size:clamp(34px,8vw,62px);line-height:1.1;max-width:720px;text-shadow:0 0 24px rgba(244,197,90,.45)}
+.hand{font:600 28px Caveat,cursive;color:var(--gold)}
+.scr{display:none;min-height:100vh;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:90px 18px 100px;text-align:center;position:relative;z-index:2}
+.scr.on{display:flex;animation:in .6s both}
+@keyframes in{from{opacity:0;transform:translateY(24px) scale(.97)}}
+#lights{position:fixed;top:0;left:0;right:0;display:flex;justify-content:space-around;border-top:2px solid #456;z-index:3;pointer-events:none}
+#lights i{width:11px;height:16px;border-radius:50%;margin-top:2px;background:currentColor;box-shadow:0 0 14px 3px currentColor;animation:tw 1.8s infinite}
+@keyframes tw{50%{opacity:.3}}
+.flake{position:fixed;top:-20px;z-index:1;pointer-events:none;animation:fall linear infinite}
+@keyframes fall{to{transform:translate(40px,110vh) rotate(360deg)}}
+.art{width:min(60vw,230px);min-height:150px;display:grid;place-items:center;animation:bob 3s ease-in-out infinite}
+.art img{max-width:100%;max-height:260px;border-radius:18px}
+.ph{font-size:80px;line-height:1.2}
+.ph small{display:block;font-size:12px;border:2px dashed var(--gold);border-radius:10px;padding:4px 10px}
+@keyframes bob{50%{transform:translateY(-10px) rotate(2deg)}}
+.row{display:flex;gap:18px;flex-wrap:wrap;justify-content:center}
+.card{background:var(--snow);color:var(--night);border-radius:24px;padding:24px;width:100%;max-width:520px;text-align:left;border:4px solid var(--gold)}
+label{display:block;font-weight:800;margin:12px 0 5px}
+input,textarea{width:100%;padding:11px;border:2px solid #d8cfb8;border-radius:12px;font:inherit;background:#fff}
+.pics{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.pic{aspect-ratio:1;border:2px dashed var(--pine);border-radius:14px;display:grid;place-items:center;position:relative;background:center/cover;color:var(--pine);margin:0}
+.pic input{position:absolute;inset:0;opacity:0;cursor:pointer}
+#err,#msg{color:#e0465c;min-height:22px;margin-top:8px;font-weight:700}
+.tree{font-size:110px;line-height:1;filter:grayscale(.8) brightness(.7);transition:.6s}
+.gift{background:none;box-shadow:none;font-size:64px;padding:8px;color:var(--snow)}
+.gift span{display:block;animation:shake 2.4s infinite}
+.gift small{font-size:15px}
+.gift.done span{animation:none;filter:drop-shadow(0 0 16px var(--gold))}
+@keyframes shake{85%{transform:rotate(0)}89%{transform:rotate(-12deg)}93%{transform:rotate(12deg)}97%{transform:rotate(-6deg)}}
+.pols{display:flex;flex-wrap:wrap;justify-content:center;gap:24px;max-width:840px}
+.pols figure{background:#fff;color:var(--night);padding:10px;width:230px;transform:rotate(-4deg);box-shadow:0 14px 30px #0007;transition:.25s}
+.pols figure:nth-child(2){transform:rotate(3deg) translateY(12px)}
+.pols figure:hover{transform:scale(1.08);z-index:2}
+.pols img{width:100%;aspect-ratio:4/5;object-fit:cover;display:block}
+.pols figcaption{font:600 24px Caveat,cursive;padding-top:6px}
+.paper{font:600 25px/34px Caveat,cursive;white-space:pre-wrap;color:#3a2a20;background:repeating-linear-gradient(#fffaf0 0 33px,#e8dcc0 33px 34px) local;max-height:60vh;overflow:auto;border-radius:10px;padding:34px 26px;width:min(94vw,600px);text-align:left;border-top:14px solid var(--berry)}
+#yt iframe{width:min(92vw,480px);aspect-ratio:16/9;border:5px solid var(--gold);border-radius:18px}
+#nav{position:fixed;bottom:14px;left:0;right:0;z-index:10;display:flex;justify-content:center;gap:12px}
+#nav button{font-size:15px;padding:9px 22px}
+#wm{position:fixed;top:40px;right:12px;z-index:9;font-weight:800;opacity:.6;pointer-events:none}
+#modal{position:fixed;inset:0;background:#000a;z-index:20;display:grid;place-items:center;padding:18px}
+.box{background:var(--snow);color:var(--night);border-radius:22px;padding:24px;width:min(94vw,400px);max-height:94vh;overflow:auto;text-align:center;display:flex;flex-direction:column;gap:12px}
+#qr{display:grid;place-items:center}
+#link{font-size:12px;word-break:break-all}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="lights"></div>
+<div id="wm" class="hidden">PREVIEW</div>
+
+<main id="form" class="scr">
+  <h1>Wrap up a Christmas surprise</h1>
+  <div class="card">
+    <label for="sender">Your name</label><input id="sender" maxlength="30">
+    <label for="receiver">Their name</label><input id="receiver" maxlength="30">
+    <label>Three photos</label><div class="pics" id="pics"></div>
+    <label for="song">Song (YouTube link, optional)</label><input id="song" placeholder="https://youtu.be/…">
+    <label for="message">Your letter</label><textarea id="message" rows="4" maxlength="700">Merry Christmas! This year felt warmer because you were in it. I hope your December is full of cake, fairy lights and zero stress. Thank you for being my favourite person to share things with.</textarea>
+    <div id="err" role="alert"></div>
+    <button id="previewBtn" style="width:100%">Preview</button>
+  </div>
+</main>
+
+<section id="knock" class="scr"><div class="art" data-f="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExcXpzcTBid3djcGZpanB3YnAxZmJyZGJ3dW01OGh6dmlwN2h2dXlvZSZlcD12MV9naWZzX3NlYXJjaCZjdD1n/dDUC94GA0rtcVQabVi/giphy.gif" data-e="🎅"></div><h1 id="hello"></h1>
+  <div class="row"><button id="yes">Open the door</button><button id="no" class="alt">No</button></div></section>
+<section id="nope" class="scr"><div class="art" data-f="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExaDNhM2F1eTV0OXp0ZXltMmVxajFxem1vbzdvNDE3NWwzdnJxb2ppZiZlcD12MV9naWZzX3NlYXJjaCZjdD1n/Lz6971fkGSgCMOOncl/giphy.gif" data-e="🥺"></div><h1>Santa came all this way…</h1><button id="sorry">Okay, go back</button></section>
+<section id="yay" class="scr"><div class="art" data-f="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExanE3OGFyNjBqem5hYnlneHpuZ3RsdnBybmRvbGdsMHhzbGdmZ2dlOSZlcD12MV9naWZzX3NlYXJjaCZjdD1n/3otPoHj5sgsXjf5kmQ/giphy.gif" data-e="🦌"></div><h1>Yay! You're on the nice list</h1></section>
+<section id="merry" class="scr"><h1>Merry Christmas</h1><div class="pols" id="hero"></div><p class="hand" id="for"></p></section>
+<section id="gifts" class="scr"><h2>Open all three to light the tree</h2><div class="tree" id="tree">🎄</div>
+  <div class="row">
+    <button class="gift" data-go="memories"><span>🎁</span><small>Memories</small></button>
+    <button class="gift" data-go="letter"><span>💌</span><small>Letter</small></button>
+    <button class="gift" data-go="music"><span>🔔</span><small>Song</small></button>
+  </div></section>
+<section id="memories" class="scr"><h2>Our little moments</h2><div class="pols" id="pols"></div></section>
+<section id="letter" class="scr"><h2>A note for you</h2><div class="paper" id="paper"></div></section>
+<section id="music" class="scr"><h2>Turn it up</h2><div class="art" data-f="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExbTZ1dXNmY3N2ZGl0a3d0NGc5eXp4bXA3M2Q2MDl6cHNoMjhycmFzaSZlcD12MV9naWZzX3NlYXJjaCZjdD1n/Xr8lYAdQFMWfMhij4w/giphy.gif" data-e="⛄"></div><div id="yt"></div></section>
+<section id="end" class="scr"><div class="art" data-f="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExemZ3c2VhYmdtcDdvdWpiNTJncXR6MjN3MTJnZHFtNDR2dGYzN29wZSZlcD12MV9naWZzX3NlYXJjaCZjdD1n/KH1S0iSKdEL9uULydy/giphy.gif" data-e="🤗"></div><h1 id="endT"></h1>
+  <button id="again" class="alt">Watch again</button>
+  <button id="genBtn" class="hidden">Generate link</button></section>
+
+<nav id="nav" class="hidden"><button id="back" class="alt">Back</button><button id="next">Next</button></nav>
+
+<div id="modal" class="hidden" role="dialog" aria-modal="true"><div class="box">
+  <div id="sPay"><h2 style="text-shadow:none">Almost there</h2>
+    <p><input id="code" placeholder="Code (optional)" autocapitalize="off"></p><p style="margin-top:12px"><button id="apply" class="alt">Apply code</button></p>
+    <div id="msg"></div><button id="pay" style="width:100%"></button></div>
+  <div id="sBusy" class="hidden">Uploading your photos. Keep this tab open.</div>
+  <div id="sFail" class="hidden"><p id="fail"></p><p>Your payment is saved. You won't be charged again.</p><p id="payId"></p><button id="retry">Retry upload</button></div>
+  <div id="sDone" class="hidden"><div id="qr"></div><p id="link"></p><button id="copy">Copy link</button> <button id="dl" class="alt">Download QR</button></div>
+  <button id="close" class="alt">Close</button>
+</div></div>
+
+<script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script>
+const RZP_KEY="rzp_live_SmizRaPApu81ZS";
+const SB_URL="https://caheredfekvzinpykelv.supabase.co";
+const SB_KEY="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImNhaGVyZWRmZWt2emlucHlrZWx2Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTA1NjQ1ODMsImV4cCI6MjEwNjE0MDU4M30.pslYFUfZMb-MHKuvmxW7b0DRQeT0YCpJ5_Gjhb3VIzU";
+const PRICE=99, CODES={ayou:0,ayou1:1,love:79};
+const $=i=>document.getElementById(i), $$=s=>[...document.querySelectorAll(s)];
+const uid=()=>crypto.randomUUID?crypto.randomUUID():"10000000-1000-4000-8000-100000000000".replace(/[018]/g,c=>(c^Math.random()*16>>c/4).toString(16));
+const H={apikey:SB_KEY,Authorization:"Bearer "+SB_KEY};
+const viewId=new URLSearchParams(location.search).get("id"), making=!viewId;
+const FLOW=["knock","yay","merry","gifts","memories","letter","music","end"];
+const files=[null,null,null], jobs=[];
+let D=null, cur="form", price=PRICE, code="", order=null, rendered=0;
+const bgm=new Audio("song.mp3"); bgm.loop=true; bgm.volume=.6; let started=false;
+
+/* lights + snow */
+for(let i=0;i<18;i++){const l=document.createElement("i");l.style.cssText=`color:${["#f4c55a","#e0465c","#4fc08d","#6fb7ff"][i%4]};animation-delay:${i%4*.4}s`;$("lights").append(l)}
+for(let i=0;i<45;i++){const f=document.createElement("span");f.className="flake";f.textContent=i%3?"•":"❄";f.style.cssText=`left:${Math.random()*100}vw;font-size:${8+Math.random()*16}px;opacity:${.3+Math.random()*.6};animation-duration:${7+Math.random()*10}s;animation-delay:${-Math.random()*17}s`;document.body.append(f)}
+
+/* local gifs from assets/, emoji placeholder if missing */
+$$(".art").forEach(el=>{const im=new Image();im.alt="";
+  im.onerror=()=>el.innerHTML=`<div class="ph">${el.dataset.e}${making?`<small>GIF failed to load</small>`:""}</div>`;
+  im.src=/^https?:/.test(el.dataset.f)?el.dataset.f:"assets/"+el.dataset.f;el.append(im)});
+
+/* navigation */
+function show(id,push=true){
+  if(!D)id="form";
+  cur=id;$$(".scr").forEach(s=>s.classList.toggle("on",s.id===id));
+  $("nav").classList.toggle("hidden",id==="form"||(!making&&id==="knock"));
+  $("next").classList.toggle("hidden",id==="end"||id==="knock"||id==="nope");
+  $("wm").classList.toggle("hidden",!making||id==="form");
+  $("genBtn").classList.toggle("hidden",!making);
+  /* fresh iframe each time so browser history stays clean */
+  $("yt").innerHTML="";
+  if(id==="music"&&D.yt){const f=document.createElement("iframe");f.allow="autoplay; encrypted-media";f.title="Song";f.src=`https://www.youtube-nocookie.com/embed/${D.yt}?autoplay=1&playsinline=1`;$("yt").append(f);bgm.pause()}
+  else if(started&&id!=="form")bgm.play().catch(()=>{});else bgm.pause();
+  scrollTo(0,0);
+  if(push)history.pushState({id},"",location.search+"#"+id);
+}
+addEventListener("popstate",e=>show(e.state?e.state.id:(making?"form":"knock"),false));
+$("back").onclick=()=>{
+  if(cur==="knock")show("form");
+  else if(cur==="nope")show("knock");
+  else if(["memories","letter","music"].includes(cur))show("gifts");
+  else show(FLOW[FLOW.indexOf(cur)-1]);
+};
+$("next").onclick=()=>show(FLOW[FLOW.indexOf(cur)+1]);
+$("yes").onclick=()=>{started=true;show("yay")};
+$("no").onclick=()=>show("nope");
+$("sorry").onclick=()=>show("knock");
+$("again").onclick=()=>{resetTree();show("knock")};
+const opened=new Set();
+function light(){$("tree").style.filter=`grayscale(${.8-opened.size*.27}) brightness(${.7+opened.size*.2}) drop-shadow(0 0 ${opened.size*14}px #f4c55a)`}
+function resetTree(){opened.clear();$$(".gift").forEach(g=>g.classList.remove("done"));light()}
+$$(".gift").forEach(g=>g.onclick=()=>{opened.add(g.dataset.go);g.classList.add("done");light();show(g.dataset.go)});
+
+function render(d){
+  D=d;const all=d.photos||[], ph=all.filter(u=>!u.startsWith("yt:"));
+  D.yt=(all.find(u=>u.startsWith("yt:"))||"").slice(3);
+  $("hello").textContent=`${d.receiver}, someone's at the door`;
+  $("for").textContent=`to ${d.receiver}, from ${d.sender}`;
+  $("endT").textContent=`Merry Christmas, ${d.receiver}`;
+  $("paper").textContent=`Dear ${d.receiver},\n\n${d.message}\n\nLove,\n${d.sender}`;
+  const pol=(u,c)=>{const f=document.createElement("figure"),i=new Image(),t=document.createElement("figcaption");i.src=u;i.alt=c;t.textContent=c;f.append(i,t);return f};
+  $("hero").replaceChildren(pol(ph[0],"you, my favourite"));
+  $("pols").replaceChildren(...ph.map((u,i)=>pol(u,["that day","still smiling","more of this"][i])));
+  resetTree();
+}
+
+async function shrink(file){
+  const u=URL.createObjectURL(file), im=new Image();im.src=u;await im.decode();
+  const k=Math.min(1,1100/Math.max(im.width,im.height)), c=document.createElement("canvas");
+  c.width=im.width*k;c.height=im.height*k;c.getContext("2d").drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);
+  return new Promise((ok,no)=>c.toBlob(b=>b?ok(b):no(),"image/jpeg",.85));
+}
+
+if(making){
+  [0,1,2].forEach(i=>{const l=document.createElement("label");l.className="pic";l.innerHTML=`+ ${i+1}<input type="file" accept="image/*" aria-label="Photo ${i+1}">`;$("pics").append(l);
+    l.lastChild.onchange=e=>{const f=e.target.files[0];if(!f)return;files[i]=null;
+      jobs[i]=shrink(f).then(b=>{files[i]=b;l.style.backgroundImage=`url(${URL.createObjectURL(b)})`;l.firstChild.textContent="";$("err").textContent=""})
+      .catch(()=>{l.style.backgroundImage="";$("err").textContent="That photo couldn't be read. Use a JPG or PNG."})}});
+  $("previewBtn").onclick=async()=>{
+    await Promise.all(jobs);
+    const [sender,receiver,message,link]=["sender","receiver","message","song"].map(i=>$(i).value.trim());
+    const yt=(link.match(/(?:youtu\.be\/|[?&]v=|\/shorts\/|\/embed\/|\/live\/)([\w-]{11})/)||[])[1]||"";
+    const bad=!sender||!receiver?"Add both names.":files.includes(null)?"Add all 3 photos.":link&&!yt?"That YouTube link doesn't look right.":"";
+    $("err").textContent=bad;if(bad)return;
+    /* edits after a payment: keep the payment, re-upload everything */
+    if(order){order.sid=uid();order.urls=[];order.done=false}
+    render({sender,receiver,message,photos:[...files.map(b=>URL.createObjectURL(b)),"yt:"+yt]});
+    show("knock");
+  };
+  history.replaceState({id:"form"},"",location.pathname);show("form",false);
+}else{
+  fetch(`${SB_URL}/rest/v1/surprises?id=eq.${encodeURIComponent(viewId)}&select=*`,{headers:H}).then(r=>r.json()).then(r=>{
+    render(r[0]);history.replaceState({id:"knock"},"",location.search+"#knock");show("knock",false);
+  }).catch(()=>{document.body.innerHTML='<h1 style="padding:40px;text-align:center">This link didn\'t load. Check your internet or ask the sender to share it again.</h1>'});
+}
+
+/* payment */
+const state=s=>["sPay","sBusy","sFail","sDone"].forEach(x=>$(x).classList.toggle("hidden",x!==s));
+const label=()=>$("pay").textContent=price?`Pay ₹${price} and generate`:"Generate for free";
+$("genBtn").onclick=()=>{$("modal").classList.remove("hidden");$("msg").textContent="";label();state(!order?"sPay":order.done?"sDone":"sFail")};
+$("close").onclick=()=>{if($("sBusy").classList.contains("hidden"))$("modal").classList.add("hidden")};
+$("apply").onclick=()=>{const c=$("code").value.trim().toLowerCase(), ok=Object.hasOwn(CODES,c);price=ok?CODES[c]:PRICE;code=ok?c:"";$("msg").textContent=ok?"Code applied":"That code isn't valid.";label()};
+$("pay").onclick=()=>{
+  if(!price)return save("FREE-"+code);
+  if(!window.Razorpay)return $("msg").textContent="Payment didn't load. Check your internet and reload.";
+  const rz=new Razorpay({key:RZP_KEY,amount:price*100,currency:"INR",name:"Christmas Surprise",description:"A page for "+D.receiver,theme:{color:"#c8334a"},handler:r=>save(r.razorpay_payment_id)});
+  rz.on("payment.failed",()=>$("msg").textContent="Payment failed. Try again.");rz.open();
+};
+$("retry").onclick=()=>save(order.payId);
+
+async function save(payId){
+  order=order||{sid:uid(),payId,urls:[],done:false};
+  try{localStorage.setItem("xmas_last_payment",payId)}catch(e){}
+  $("modal").classList.remove("hidden");state("sBusy");
+  try{
+    for(let i=0;i<3;i++){
+      if(order.urls[i])continue;
+      const path=`photos/${order.sid}/${i}.jpg`;
+      const r=await fetch(`${SB_URL}/storage/v1/object/${path}`,{method:"POST",headers:{...H,"Content-Type":"image/jpeg"},body:files[i]});
+      if(!r.ok&&!/Duplicate|already exists/i.test(await r.text()))throw new Error(`Photo ${i+1} failed to upload (${r.status}).`);
+      order.urls[i]=`${SB_URL}/storage/v1/object/public/${path}`;
+    }
+    const r=await fetch(`${SB_URL}/rest/v1/surprises`,{method:"POST",headers:{...H,"Content-Type":"application/json",Prefer:"return=minimal"},
+      body:JSON.stringify({id:order.sid,sender:D.sender,receiver:D.receiver,message:D.message,photos:[...order.urls,"yt:"+D.yt],payment_id:order.payId})});
+    if(!r.ok&&r.status!==409)throw new Error(`Couldn't save the page (${r.status}).`);
+    order.done=true;
+    const url=`${location.origin}${location.pathname}?id=${order.sid}`;
+    $("link").textContent=url;$("qr").innerHTML="";
+    if(window.QRCode)new QRCode($("qr"),{text:url,width:220,height:220,colorDark:"#0f1d3a"});
+    $("copy").onclick=()=>navigator.clipboard.writeText(url).then(()=>$("copy").textContent="Copied");
+    $("dl").onclick=()=>{const q=$("qr").querySelector("canvas");if(!q)return;const c=document.createElement("canvas");c.width=c.height=260;const x=c.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,260,260);x.drawImage(q,20,20);const a=document.createElement("a");a.href=c.toDataURL();a.download="christmas-qr.png";a.click()};
+    state("sDone");
+  }catch(e){$("fail").textContent=e.message;$("payId").textContent="Payment ID: "+order.payId;state("sFail")}
+}
+</script>
+<script src="christmas-addon.js"></script>
+</body>
+</html>
